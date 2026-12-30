@@ -58,4 +58,4 @@ else if(t==='manageSubs'){if(!isAdmin)throw Error('Acesso reservado ao administr
 $('logout').onclick=async()=>{await db.auth.signOut();user=null;isAdmin=false;show('home')};const recovering=location.hash.includes('type=recovery');db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){setTimeout(()=>openAuth('recovery'),0);return}if(recovering)return;if(session?.user&&!user)setTimeout(()=>enter(session.user),0);if(!session&&user){user=null;show('home')}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(recovering)openAuth('recovery');else if(session?.user)await enter(session.user)})();
 })();
-</script></body></html>
+</script></body></html> 
